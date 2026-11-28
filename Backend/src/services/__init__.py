@@ -11,6 +11,7 @@ from Backend.src.services.impl import (
     ModalityServiceImpl,
     RoleServiceImpl,
     UserServiceImpl,
+    AuthUserServiceImpl,
 )
 from Backend.src.services.interfaces import (
     CourseService,
@@ -19,6 +20,7 @@ from Backend.src.services.interfaces import (
     ModalityService,
     RoleService,
     UserService,
+    AuthUserService,
 )
 
 __all__ = [
@@ -34,8 +36,11 @@ __all__ = [
     "CourseUserService",
     "RoleServiceImpl",
     "ModalityServiceImpl",
+    "AuthUserService",
     "InscriptionStatusServiceImpl",
     "UserServiceImpl",
     "CourseServiceImpl",
     "CourseUserServiceImpl",
+    "AuthUserServiceImpl",
+
 ]

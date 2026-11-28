@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from Backend.src.routers.auth_user_router import router as auth_user_router
 from Backend.src.routers.course_router import router as course_router
 from Backend.src.routers.course_user_router import router as course_user_router
 from Backend.src.routers.inscription_status_router import router as inscription_status_router
@@ -14,6 +15,7 @@ api_router.include_router(inscription_status_router)
 api_router.include_router(user_router)
 api_router.include_router(course_router)
 api_router.include_router(course_user_router)
+api_router.include_router(auth_user_router)
 
 __all__ = [
     "api_router",
@@ -23,4 +25,5 @@ __all__ = [
     "user_router",
     "course_router",
     "course_user_router",
+    "auth_user_router",
 ]

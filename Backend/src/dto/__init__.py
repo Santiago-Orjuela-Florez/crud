@@ -1,41 +1,46 @@
-from Backend.src.schemas.course_schema import (
+from Backend.src.dto.course_dto.course_schema import (
     CourseBase,
     CourseCreate,
     CourseDetailResponse,
     CourseResponse,
     CourseUpdate,
 )
-from Backend.src.schemas.course_user_schema import (
+from Backend.src.dto.course_dto.course_user_schema import (
     CourseUserBase,
     CourseUserCreate,
     CourseUserDetailResponse,
     CourseUserResponse,
     CourseUserUpdate,
 )
-from Backend.src.schemas.inscription_status_schema import (
+from Backend.src.dto.course_dto.inscription_status_schema import (
     InscriptionStatusBase,
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,
 )
-from Backend.src.schemas.modality_schema import (
+from Backend.src.dto.course_dto.modality_schema import (
     ModalityBase,
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,
 )
-from Backend.src.schemas.role_schema import (
+from Backend.src.dto.user_dto.role_schema import (
     RoleBase,
     RoleCreate,
     RoleResponse,
     RoleUpdate,
 )
-from Backend.src.schemas.user_schema import (
+from Backend.src.dto.user_dto.user_schema import (
     UserBase,
     UserCreate,
     UserDetailResponse,
     UserResponse,
     UserUpdate,
+)
+
+from Backend.src.dto.user_dto.auth_user_schema import (
+    LoginResponse,
+    LoginRequest,
 )
 
 __all__ = [
@@ -66,4 +71,6 @@ __all__ = [
     "CourseUserUpdate",
     "CourseUserResponse",
     "CourseUserDetailResponse",
+    "LoginRequest",
+    "LoginResponse",
 ]
