@@ -16,3 +16,7 @@ class BusinessRuleException(ServiceError):
 
 class UnauthorizedException(ServiceError):
     """Raised when an unauthorized request is made."""
+
+
+class ForbiddenException(ServiceError):
+    """Raised when an authenticated user lacks permissions for an action."""

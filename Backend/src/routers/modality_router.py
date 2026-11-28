@@ -1,14 +1,22 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_modality_service, get_current_user
 from Backend.src.dto.course_dto.modality_schema import (
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,
 )
+from Backend.src.routers.dependencies import (
+    get_current_user,
+    get_modality_service,
+    require_roles,
+)
 from Backend.src.services.interfaces.modality_service import ModalityService
 
-router = APIRouter(prefix="/modalities", tags=["Modalities"],dependencies=[Depends(get_current_user)],)
+router = APIRouter(
+    prefix="/modalities",
+    tags=["Modalities"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.get("/", response_model=list[ModalityResponse])
@@ -28,7 +36,12 @@ def get_modality(
     return service.get_by_id(modality_id)
 
 
-@router.post("/", response_model=ModalityResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/",
+    response_model=ModalityResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_roles("ADMIN", "COORDINADOR"))],
+)
 def create_modality(
     payload: ModalityCreate,
     service: ModalityService = Depends(get_modality_service),
@@ -36,7 +49,11 @@ def create_modality(
     return service.create(payload)
 
 
-@router.put("/{modality_id}", response_model=ModalityResponse)
+@router.put(
+    "/{modality_id}",
+    response_model=ModalityResponse,
+    dependencies=[Depends(require_roles("ADMIN", "COORDINADOR"))],
+)
 def update_modality(
     modality_id: int,
     payload: ModalityUpdate,
@@ -45,7 +62,11 @@ def update_modality(
     return service.update(modality_id, payload)
 
 
-@router.delete("/{modality_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{modality_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_roles("ADMIN", "COORDINADOR"))],
+)
 def delete_modality(
     modality_id: int,
     service: ModalityService = Depends(get_modality_service),

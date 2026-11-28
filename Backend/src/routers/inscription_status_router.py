@@ -1,14 +1,24 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_inscription_status_service, get_current_user
 from Backend.src.dto.course_dto.inscription_status_schema import (
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,
 )
-from Backend.src.services.interfaces.inscription_status_service import InscriptionStatusService
+from Backend.src.routers.dependencies import (
+    get_current_user,
+    get_inscription_status_service,
+    require_roles,
+)
+from Backend.src.services.interfaces.inscription_status_service import (
+    InscriptionStatusService,
+)
 
-router = APIRouter(prefix="/inscription-statuses", tags=["Inscription Statuses"],dependencies=[Depends(get_current_user)],)
+router = APIRouter(
+    prefix="/inscription-statuses",
+    tags=["Inscription Statuses"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.get("/", response_model=list[InscriptionStatusResponse])
@@ -29,7 +39,10 @@ def get_inscription_status(
 
 
 @router.post(
-    "/", response_model=InscriptionStatusResponse, status_code=status.HTTP_201_CREATED
+    "/",
+    response_model=InscriptionStatusResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_roles("ADMIN", "COORDINADOR"))],
 )
 def create_inscription_status(
     payload: InscriptionStatusCreate,
@@ -38,7 +51,11 @@ def create_inscription_status(
     return service.create(payload)
 
 
-@router.put("/{status_id}", response_model=InscriptionStatusResponse)
+@router.put(
+    "/{status_id}",
+    response_model=InscriptionStatusResponse,
+    dependencies=[Depends(require_roles("ADMIN", "COORDINADOR"))],
+)
 def update_inscription_status(
     status_id: int,
     payload: InscriptionStatusUpdate,
@@ -47,7 +64,11 @@ def update_inscription_status(
     return service.update(status_id, payload)
 
 
-@router.delete("/{status_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{status_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_roles("ADMIN", "COORDINADOR"))],
+)
 def delete_inscription_status(
     status_id: int,
     service: InscriptionStatusService = Depends(get_inscription_status_service),

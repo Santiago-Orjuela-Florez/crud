@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import jwt
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -15,22 +17,26 @@ from Backend.src.repositories import (
     UserRepository,
 )
 from Backend.src.services import (
+    AuthUserService,
+    AuthUserServiceImpl,
     CourseService,
     CourseServiceImpl,
     CourseUserService,
     CourseUserServiceImpl,
+    ForbiddenException,
     InscriptionStatusService,
     InscriptionStatusServiceImpl,
     ModalityService,
     ModalityServiceImpl,
     RoleService,
     RoleServiceImpl,
+    UnauthorizedException,
     UserService,
-    UserServiceImpl, AuthUserService, AuthUserServiceImpl,
+    UserServiceImpl,
 )
-from Backend.src.services.exceptions import UnauthorizedException
 
 bearer_scheme = HTTPBearer()
+
 
 def get_role_service(session: Session = Depends(get_session)) -> RoleService:
     return RoleServiceImpl(RoleRepository(session))
@@ -51,7 +57,12 @@ def get_user_service(session: Session = Depends(get_session)) -> UserService:
 
 
 def get_course_service(session: Session = Depends(get_session)) -> CourseService:
-    return CourseServiceImpl(CourseRepository(session), ModalityRepository(session))
+    return CourseServiceImpl(
+        CourseRepository(session),
+        ModalityRepository(session),
+        UserRepository(session),
+        CourseUserRepository(session),
+    )
 
 
 def get_course_user_service(
@@ -63,6 +74,7 @@ def get_course_user_service(
         CourseRepository(session),
         InscriptionStatusRepository(session),
     )
+
 
 def get_auth_user_service(
     session: Session = Depends(get_session),
@@ -83,3 +95,22 @@ def get_current_user(
     if not user:
         raise UnauthorizedException("User not found")
     return user
+
+
+def get_user_role_name(user: UserModel) -> str:
+    return (user.role.name if user.role else "").upper()
+
+
+def require_roles(*allowed_roles: str) -> Callable[[UserModel], UserModel]:
+    allowed = {role.upper() for role in allowed_roles}
+
+    def role_checker(
+        current_user: UserModel = Depends(get_current_user),
+    ) -> UserModel:
+        if get_user_role_name(current_user) not in allowed:
+            raise ForbiddenException(
+                f"Access denied. Allowed roles: {', '.join(sorted(allowed))}"
+            )
+        return current_user
+
+    return role_checker

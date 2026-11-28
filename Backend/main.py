@@ -7,9 +7,10 @@ from Backend.src.routers import api_router
 from Backend.src.services import (
     BusinessRuleException,
     ConflictException,
+    ForbiddenException,
     NotFoundException,
+    UnauthorizedException,
 )
-from Backend.src.services.exceptions import UnauthorizedException
 
 app = FastAPI(title="API CRUD Cursos y Matrículas", version="1.0.0")
 
@@ -51,15 +52,27 @@ async def business_rule_exception_handler(
         content={"detail": str(exc)},
     )
 
+
 @app.exception_handler(UnauthorizedException)
 async def unauthorized_exception_handler(
-        request: Request, exc: UnauthorizedException
+    request: Request, exc: UnauthorizedException
 ) -> JSONResponse:
     return JSONResponse(
         status_code=status.HTTP_401_UNAUTHORIZED,
         content={"detail": str(exc)},
         headers={"WWW-Authenticate": "Bearer"},
     )
+
+
+@app.exception_handler(ForbiddenException)
+async def forbidden_exception_handler(
+    request: Request, exc: ForbiddenException
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=status.HTTP_403_FORBIDDEN,
+        content={"detail": str(exc)},
+    )
+
 
 app.include_router(api_router)
 
