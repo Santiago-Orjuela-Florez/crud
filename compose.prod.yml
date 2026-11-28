@@ -1,0 +1,52 @@
+services:
+  crud_mysql:
+    image: mysql:8.4
+    container_name: db_crud
+    command: --innodb-buffer-pool-size=128M
+    env_file:
+      - .env
+    environment:
+      - TZ=America/Bogota
+    volumes:
+      - mysql_data_crud:/var/lib/mysql
+    networks:
+      - crud
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  crud_backend:
+    image: ${BACKEND_IMAGE:-ghcr.io/santiago-orjuela-florez/crud-backend:latest}
+    container_name: backend_crud
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=crud_mysql
+      - TZ=America/Bogota
+    depends_on:
+      crud_mysql:
+        condition: service_healthy
+    networks:
+      - crud
+    restart: unless-stopped
+
+  crud_frontend:
+    image: ${FRONTEND_IMAGE:-ghcr.io/santiago-orjuela-florez/crud-frontend:latest}
+    container_name: frontend_crud
+    ports:
+      - "80:80"
+    depends_on:
+      - crud_backend
+    networks:
+      - crud
+    restart: unless-stopped
+
+volumes:
+  mysql_data_crud:
+
+networks:
+  crud:
+    driver: bridge

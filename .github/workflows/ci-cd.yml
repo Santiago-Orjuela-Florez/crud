@@ -1,0 +1,183 @@
+name: CI/CD Deploy to EC2
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  ci-backend:
+    name: CI Backend (FastAPI & Alembic)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install backend dependencies
+        run: pip install --no-cache-dir -r Backend/requirements.txt
+
+      - name: Validate FastAPI app and OpenAPI schema
+        env:
+          DATABASE_URL: mysql+pymysql://ci:ci@localhost:3306/ci
+          JWT_SECRET_KEY: ci-dummy-secret-key-at-least-32-chars
+        run: |
+          python -c "from Backend.main import app; paths = app.openapi()['paths']; assert len(paths) > 0; print('OpenAPI paths OK:', len(paths))"
+
+  ci-frontend:
+    name: CI Frontend (React + TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: Frontend
+        run: npm install
+
+      - name: Build production bundle (TypeScript check)
+        working-directory: Frontend
+        env:
+          CI: true
+          REACT_APP_API_URL: /api/v1
+        run: npm run build
+
+  build-and-push:
+    name: Build & Push Docker Images to GHCR
+    needs: [ci-backend, ci-frontend]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      backend_image: ${{ steps.meta.outputs.backend_image }}
+      frontend_image: ${{ steps.meta.outputs.frontend_image }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set lowercase image names
+        id: meta
+        run: |
+          REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          echo "backend_repo=${{ env.REGISTRY }}/${REPO_LOWER}-backend" >> "$GITHUB_OUTPUT"
+          echo "frontend_repo=${{ env.REGISTRY }}/${REPO_LOWER}-frontend" >> "$GITHUB_OUTPUT"
+          echo "backend_image=${{ env.REGISTRY }}/${REPO_LOWER}-backend:latest" >> "$GITHUB_OUTPUT"
+          echo "frontend_image=${{ env.REGISTRY }}/${REPO_LOWER}-frontend:latest" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push Backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Backend/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.backend_image }}
+            ${{ steps.meta.outputs.backend_repo }}:${{ github.sha }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Build and push Frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Frontend
+          file: Frontend/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.frontend_image }}
+            ${{ steps.meta.outputs.frontend_repo }}:${{ github.sha }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+  deploy:
+    name: Deploy to AWS EC2
+    needs: build-and-push
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/ec2_key.pem
+          chmod 600 ~/.ssh/ec2_key.pem
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Prepare remote directory and upload compose.prod.yml
+        run: |
+          ssh -i ~/.ssh/ec2_key.pem "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" "mkdir -p ~/aulagest"
+          scp -i ~/.ssh/ec2_key.pem compose.prod.yml "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:~/aulagest/compose.prod.yml"
+
+      - name: Upload .env file from GitHub Secret
+        env:
+          ENV_FILE_CONTENT: ${{ secrets.ENV_FILE }}
+        run: |
+          printf '%s\n' "$ENV_FILE_CONTENT" | ssh -i ~/.ssh/ec2_key.pem "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" "cat > ~/aulagest/.env && chmod 600 ~/aulagest/.env"
+
+      - name: Pull images and restart stack on EC2
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          BACKEND_IMAGE: ${{ needs.build-and-push.outputs.backend_image }}
+          FRONTEND_IMAGE: ${{ needs.build-and-push.outputs.frontend_image }}
+        run: |
+          printf '%s\n' "$GHCR_TOKEN" | ssh -i ~/.ssh/ec2_key.pem "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" \
+            "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+
+          ssh -i ~/.ssh/ec2_key.pem "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" \
+            "BACKEND_IMAGE='$BACKEND_IMAGE' FRONTEND_IMAGE='$FRONTEND_IMAGE' bash -s" <<'EOF'
+          set -euo pipefail
+          cd ~/aulagest
+
+          docker compose -f compose.prod.yml pull
+          docker compose -f compose.prod.yml up -d --remove-orphans
+          docker image prune -f
+
+          echo "Waiting for services to respond..."
+          for i in $(seq 1 25); do
+            if curl -fsS http://localhost/ >/dev/null && curl -fsS http://localhost/openapi.json >/dev/null; then
+              echo "Deployment verified successfully!"
+              docker compose -f compose.prod.yml ps
+              exit 0
+            fi
+            sleep 3
+          done
+
+          echo "Healthcheck failed. Recent backend logs:"
+          docker logs backend_crud --tail 40 || true
+          exit 1
+          EOF
