@@ -1,0 +1,27 @@
+services:
+  delta_mysql:
+    image: mysql:8.4
+    container_name: db_crud
+    ports:
+      - "3306:3306"
+    env_file:
+      - .env.properties
+    environment:
+      - TZ=America/Bogota
+    volumes:
+      - mysql_data_crud:/var/lib/mysql
+    networks:
+      - crud
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  mysql_data_crud:
+
+networks:
+  crud:
+    driver: bridge
