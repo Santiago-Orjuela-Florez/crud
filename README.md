@@ -35,7 +35,7 @@ Aplicación Full-Stack desarrollada para prueba técnica (eTraining) con **FastA
 
 | Rol | Correo | Contraseña | Vistas y permisos principales |
 | :--- | :--- | :--- | :--- |
-| **ADMIN** | `admin@sistema.com` | `Admin1234!` | Control total: CRUD de cursos (con asignación de profesor), usuarios (todos los roles + matrícula directa) e inscripciones. |
+| **ADMIN** | `admin@sistema.com` | `Admin1234!` | Control total: CRUD de cursos (con asignación de profesor), usuarios (todos los roles + matrícula directa), inscripciones y vista **Reportes SQL** (`/reports`). |
 | **COORDINADOR** | `coordinador@sistema.com` | `Coord1234!` | CRUD de cursos e inscripciones; gestión de usuarios sin crear/editar/eliminar cuentas `ADMIN`. |
 | **PROFESOR** | `profesor@sistema.com` | `Profe1234!` | Vista *Mis cursos asignados* y *Estudiantes en mis cursos* para actualizar estados (`INSCRITO`, `APROBADO`, `RECHAZADO`, `CERTIFICADO`). |
 | **ESTUDIANTE** | `estudiante@sistema.com` | `Estud1234!` | Vista *Catálogo de cursos* (botón *Inscribirme* en 1 clic) y *Mis inscripciones* (cancelación permitida solo mientras esté en `INSCRITO`). |
@@ -201,7 +201,7 @@ Prueba/
         ├── services/                  # Servicios HTTP (auth, catalog, user, course, enrollment)
         ├── components/                # MainLayout, ProtectedRoute, RoleRoute, Badge, AlertBanner
         ├── routes/AppRouter.tsx       # Definición de rutas protegidas y por rol
-        └── pages/                     # LoginPage, CoursesPage, UsersPage y EnrollmentsPage
+        └── pages/                     # LoginPage, CoursesPage, UsersPage, EnrollmentsPage y ReportsPage (Admin)
 ```
 
 ---
@@ -227,6 +227,7 @@ Todas las rutas bajo `/api/v1` requieren token JWT (`Authorization: Bearer <toke
 | `POST /api/v1/enrollments/` | Cualquiera | Cualquiera | `403` | Auto-matrícula en `INSCRITO` |
 | `PUT /api/v1/enrollments/{id}` | Total | Total | Solo estado en sus cursos | `403` |
 | `DELETE /api/v1/enrollments/{id}` | Cualquiera | Cualquiera | `403` | Solo propia si está en `INSCRITO` |
+| `GET /api/v1/reports/*` (cursos/inscritos por modalidad y estudiantes por estado) | Total | `403` | `403` | `403` |
 
 ---
 
