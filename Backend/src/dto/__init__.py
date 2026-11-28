@@ -38,6 +38,11 @@ from Backend.src.dto.user_dto.user_schema import (
     UserUpdate,
 )
 
+from Backend.src.dto.course_dto.report_schema import (
+    CoursesByModalityReport,
+    EnrollmentsByModalityReport,
+    StudentsByCourseStatusReport,
+)
 from Backend.src.dto.user_dto.auth_user_schema import (
     LoginResponse,
     LoginRequest,
@@ -73,4 +78,7 @@ __all__ = [
     "CourseUserDetailResponse",
     "LoginRequest",
     "LoginResponse",
+    "CoursesByModalityReport",
+    "EnrollmentsByModalityReport",
+    "StudentsByCourseStatusReport",
 ]

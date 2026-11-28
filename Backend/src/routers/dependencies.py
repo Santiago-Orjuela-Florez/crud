@@ -13,6 +13,7 @@ from Backend.src.repositories import (
     CourseUserRepository,
     InscriptionStatusRepository,
     ModalityRepository,
+    ReportRepository,
     RoleRepository,
     UserRepository,
 )
@@ -28,6 +29,8 @@ from Backend.src.services import (
     InscriptionStatusServiceImpl,
     ModalityService,
     ModalityServiceImpl,
+    ReportService,
+    ReportServiceImpl,
     RoleService,
     RoleServiceImpl,
     UnauthorizedException,
@@ -80,6 +83,12 @@ def get_auth_user_service(
     session: Session = Depends(get_session),
 ) -> AuthUserService:
     return AuthUserServiceImpl(UserRepository(session))
+
+
+def get_report_service(
+    session: Session = Depends(get_session),
+) -> ReportService:
+    return ReportServiceImpl(ReportRepository(session))
 
 
 def get_current_user(
