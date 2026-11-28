@@ -1,13 +1,13 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_role_service
-from Backend.src.schemas.role_schema import RoleCreate, RoleResponse, RoleUpdate
+from Backend.src.routers.dependencies import get_role_service, get_current_user
+from Backend.src.dto.user_dto.role_schema import RoleCreate, RoleResponse, RoleUpdate
 from Backend.src.services.interfaces.role_service import RoleService
 
 router = APIRouter(prefix="/roles", tags=["Roles"])
 
 
-@router.get("/", response_model=list[RoleResponse])
+@router.get("/", response_model=list[RoleResponse],dependencies=[Depends(get_current_user)],)
 def list_roles(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=500),

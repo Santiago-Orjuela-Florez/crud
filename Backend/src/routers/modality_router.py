@@ -1,14 +1,14 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_modality_service
-from Backend.src.schemas.modality_schema import (
+from Backend.src.routers.dependencies import get_modality_service, get_current_user
+from Backend.src.dto.course_dto.modality_schema import (
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,
 )
 from Backend.src.services.interfaces.modality_service import ModalityService
 
-router = APIRouter(prefix="/modalities", tags=["Modalities"])
+router = APIRouter(prefix="/modalities", tags=["Modalities"],dependencies=[Depends(get_current_user)],)
 
 
 @router.get("/", response_model=list[ModalityResponse])

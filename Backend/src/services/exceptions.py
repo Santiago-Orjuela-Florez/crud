@@ -12,3 +12,7 @@ class ConflictException(ServiceError):
 
 class BusinessRuleException(ServiceError):
     """Raised when a domain business rule is violated (e.g., course quota full)."""
+
+
+class UnauthorizedException(ServiceError):
+    """Raised when an unauthorized request is made."""

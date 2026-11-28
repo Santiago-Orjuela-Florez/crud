@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_course_user_service
-from Backend.src.schemas.course_user_schema import (
+from Backend.src.routers.dependencies import get_course_user_service, get_current_user
+from Backend.src.dto.course_dto.course_user_schema import (
     CourseUserCreate,
     CourseUserDetailResponse,
     CourseUserResponse,
@@ -9,7 +9,7 @@ from Backend.src.schemas.course_user_schema import (
 )
 from Backend.src.services.interfaces.course_user_service import CourseUserService
 
-router = APIRouter(prefix="/enrollments", tags=["Enrollments"])
+router = APIRouter(prefix="/enrollments", tags=["Enrollments"],dependencies=[Depends(get_current_user)],)
 
 
 @router.get("/", response_model=list[CourseUserResponse])

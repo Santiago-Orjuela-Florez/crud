@@ -1,14 +1,25 @@
 from fastapi import FastAPI, Request, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from Backend.src.config.database.config import settings
 from Backend.src.routers import api_router
 from Backend.src.services import (
     BusinessRuleException,
     ConflictException,
     NotFoundException,
 )
+from Backend.src.services.exceptions import UnauthorizedException
 
 app = FastAPI(title="API CRUD Cursos y Matrículas", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(NotFoundException)
@@ -40,6 +51,15 @@ async def business_rule_exception_handler(
         content={"detail": str(exc)},
     )
 
+@app.exception_handler(UnauthorizedException)
+async def unauthorized_exception_handler(
+        request: Request, exc: UnauthorizedException
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        content={"detail": str(exc)},
+        headers={"WWW-Authenticate": "Bearer"},
+    )
 
 app.include_router(api_router)
 

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_user_service
-from Backend.src.schemas.user_schema import (
+from Backend.src.routers.dependencies import get_user_service, get_current_user
+from Backend.src.dto.user_dto.user_schema import (
     UserCreate,
     UserDetailResponse,
     UserResponse,
@@ -9,7 +9,7 @@ from Backend.src.schemas.user_schema import (
 )
 from Backend.src.services.interfaces.user_service import UserService
 
-router = APIRouter(prefix="/users", tags=["Users"])
+router = APIRouter(prefix="/users", tags=["Users"],dependencies=[Depends(get_current_user)],)
 
 
 @router.get("/", response_model=list[UserResponse])

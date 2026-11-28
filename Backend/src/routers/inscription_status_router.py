@@ -1,14 +1,14 @@
 from fastapi import APIRouter, Depends, Query, status
 
-from Backend.src.routers.dependencies import get_inscription_status_service
-from Backend.src.schemas.inscription_status_schema import (
+from Backend.src.routers.dependencies import get_inscription_status_service, get_current_user
+from Backend.src.dto.course_dto.inscription_status_schema import (
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,
 )
 from Backend.src.services.interfaces.inscription_status_service import InscriptionStatusService
 
-router = APIRouter(prefix="/inscription-statuses", tags=["Inscription Statuses"])
+router = APIRouter(prefix="/inscription-statuses", tags=["Inscription Statuses"],dependencies=[Depends(get_current_user)],)
 
 
 @router.get("/", response_model=list[InscriptionStatusResponse])
