@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from Backend.src.models.ModelBase import ModelBase
 
 if TYPE_CHECKING:
+    from Backend.src.models.CourseModel import CourseModel
     from Backend.src.models.CourseUserModel import CourseUserModel
     from Backend.src.models.RoleModel import RoleModel
 
@@ -35,4 +36,7 @@ class UserModel(ModelBase):
     )
 
     role: Mapped["RoleModel"] = relationship(back_populates="users")
+    taught_courses: Mapped[list["CourseModel"]] = relationship(
+        back_populates="teacher", foreign_keys="CourseModel.teacher_id"
+    )
     user_courses: Mapped[list["CourseUserModel"]] = relationship(back_populates="user")

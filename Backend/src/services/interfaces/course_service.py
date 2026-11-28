@@ -24,6 +24,12 @@ class CourseService(ABC):
         pass
 
     @abstractmethod
+    def get_by_teacher_id(
+        self, teacher_id: int, skip: int = 0, limit: int = 100
+    ) -> list[CourseResponse]:
+        pass
+
+    @abstractmethod
     def create(self, data: CourseCreate) -> CourseDetailResponse:
         pass
 

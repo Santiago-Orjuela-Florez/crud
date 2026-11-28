@@ -11,6 +11,7 @@ from Backend.src.models.ModelBase import ModelBase
 if TYPE_CHECKING:
     from Backend.src.models.CourseUserModel import CourseUserModel
     from Backend.src.models.ModalityModel import ModalityModel
+    from Backend.src.models.UserModel import UserModel
 
 
 class CourseModel(ModelBase):
@@ -20,6 +21,9 @@ class CourseModel(ModelBase):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     modality_id: Mapped[int] = mapped_column(
         ForeignKey("modalities.id"), nullable=False
+    )
+    teacher_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     duration: Mapped[int] = mapped_column(Integer, nullable=False)
     quota: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -34,6 +38,9 @@ class CourseModel(ModelBase):
     )
 
     modality: Mapped["ModalityModel"] = relationship(back_populates="courses")
+    teacher: Mapped["UserModel | None"] = relationship(
+        back_populates="taught_courses", foreign_keys=[teacher_id]
+    )
     user_courses: Mapped[list["CourseUserModel"]] = relationship(
         back_populates="course"
     )

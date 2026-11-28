@@ -56,3 +56,13 @@ class CourseUserRepository(BaseRepository[CourseUserModel]):
             CourseUserModel.course_id == course_id
         )
         return self.session.scalar(stmt) or 0
+
+    def count_by_course_ids(self, course_ids: list[int]) -> dict[int, int]:
+        if not course_ids:
+            return {}
+        stmt = (
+            select(CourseUserModel.course_id, func.count(CourseUserModel.id))
+            .where(CourseUserModel.course_id.in_(course_ids))
+            .group_by(CourseUserModel.course_id)
+        )
+        return {course_id: count for course_id, count in self.session.execute(stmt).all()}

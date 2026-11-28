@@ -23,3 +23,14 @@ class CourseRepository(BaseRepository[CourseModel]):
             .limit(limit)
         )
         return list(self.session.scalars(stmt).all())
+
+    def get_by_teacher_id(
+        self, teacher_id: int, skip: int = 0, limit: int = 100
+    ) -> list[CourseModel]:
+        stmt = (
+            select(CourseModel)
+            .where(CourseModel.teacher_id == teacher_id)
+            .offset(skip)
+            .limit(limit)
+        )
+        return list(self.session.scalars(stmt).all())
