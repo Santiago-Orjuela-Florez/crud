@@ -1,6 +1,6 @@
 from Backend.src.models.ModalityModel import ModalityModel
 from Backend.src.repositories.modality_repository import ModalityRepository
-from Backend.src.schemas.modality_schema import (
+from Backend.src.dto.course_dto.modality_schema import (
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,

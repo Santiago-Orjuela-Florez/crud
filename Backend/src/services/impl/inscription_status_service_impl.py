@@ -1,6 +1,6 @@
 from Backend.src.models.InscriptionStatusModel import InscriptionStatusModel
 from Backend.src.repositories.inscription_status_repository import InscriptionStatusRepository
-from Backend.src.schemas.inscription_status_schema import (
+from Backend.src.dto.course_dto.inscription_status_schema import (
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from Backend.src.schemas.modality_schema import (
+from Backend.src.dto.course_dto.modality_schema import (
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,

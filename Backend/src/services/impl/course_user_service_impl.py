@@ -3,7 +3,7 @@ from Backend.src.repositories.course_repository import CourseRepository
 from Backend.src.repositories.course_user_repository import CourseUserRepository
 from Backend.src.repositories.inscription_status_repository import InscriptionStatusRepository
 from Backend.src.repositories.user_repository import UserRepository
-from Backend.src.schemas.course_user_schema import (
+from Backend.src.dto.course_dto.course_user_schema import (
     CourseUserCreate,
     CourseUserDetailResponse,
     CourseUserResponse,

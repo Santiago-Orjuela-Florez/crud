@@ -1,6 +1,6 @@
 from Backend.src.models.RoleModel import RoleModel
 from Backend.src.repositories.role_repository import RoleRepository
-from Backend.src.schemas.role_schema import RoleCreate, RoleResponse, RoleUpdate
+from Backend.src.dto.user_dto.role_schema import RoleCreate, RoleResponse, RoleUpdate
 from Backend.src.services.exceptions import ConflictException, NotFoundException
 from Backend.src.services.interfaces.role_service import RoleService
 

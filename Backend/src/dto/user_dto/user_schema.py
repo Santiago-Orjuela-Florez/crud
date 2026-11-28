@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from Backend.src.dto.role_schema import RoleResponse
+from Backend.src.dto.user_dto.role_schema import RoleResponse
 
 
 class UserBase(BaseModel):

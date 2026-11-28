@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from Backend.src.schemas.inscription_status_schema import (
+from Backend.src.dto.course_dto.inscription_status_schema import (
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,

@@ -1,7 +1,7 @@
 from Backend.src.models.CourseModel import CourseModel
 from Backend.src.repositories.course_repository import CourseRepository
 from Backend.src.repositories.modality_repository import ModalityRepository
-from Backend.src.schemas.course_schema import (
+from Backend.src.dto.course_dto.course_schema import (
     CourseCreate,
     CourseDetailResponse,
     CourseResponse,
