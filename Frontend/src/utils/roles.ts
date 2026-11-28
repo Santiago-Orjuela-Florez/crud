@@ -35,3 +35,7 @@ export function isTeacherRole(role: RoleName): boolean {
 export function isStudentRole(role: RoleName): boolean {
   return role === "ESTUDIANTE";
 }
+
+export function canAccessReports(role: RoleName): boolean {
+  return role === "ADMIN";
+}

@@ -799,6 +799,31 @@ h3 {
   font-size: 13px;
 }
 
+.reports-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 24px;
+}
+
+.card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sql-preview {
+  background-color: #191c1c;
+  color: #e1e3e3;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 16px 20px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--surface-container);
+  white-space: pre;
+}
+
 .status-select-inline {
   height: 32px;
   padding: 0 8px;

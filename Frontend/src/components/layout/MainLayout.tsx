@@ -2,6 +2,7 @@ import React from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import {
+  canAccessReports,
   canAccessUsers,
   isStudentRole,
   isTeacherRole,
@@ -15,6 +16,7 @@ export function MainLayout() {
 
   const role = normalizeRole(user?.role?.name);
   const showUsers = canAccessUsers(role);
+  const showReports = canAccessReports(role);
   const isTeacher = isTeacherRole(role);
   const isStudent = isStudentRole(role);
 
@@ -87,6 +89,16 @@ export function MainLayout() {
             <span className="material-symbols-outlined">how_to_reg</span>
             <span>{enrollmentsLabel}</span>
           </NavLink>
+
+          {showReports && (
+            <NavLink
+              to="/reports"
+              className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+            >
+              <span className="material-symbols-outlined">analytics</span>
+              <span>Reportes SQL</span>
+            </NavLink>
+          )}
         </nav>
 
         <div className="sidebar-footer">

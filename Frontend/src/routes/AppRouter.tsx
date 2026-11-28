@@ -6,6 +6,7 @@ import { MainLayout } from "../components/layout/MainLayout";
 import { LoginPage } from "../pages/auth/LoginPage";
 import { CoursesPage } from "../pages/courses/CoursesPage";
 import { EnrollmentsPage } from "../pages/enrollments/EnrollmentsPage";
+import { ReportsPage } from "../pages/reports/ReportsPage";
 import { UsersPage } from "../pages/users/UsersPage";
 
 export function AppRouter() {
@@ -24,6 +25,10 @@ export function AppRouter() {
               element={<RoleRoute allowedRoles={["ADMIN", "COORDINADOR"]} />}
             >
               <Route path="/users" element={<UsersPage />} />
+            </Route>
+
+            <Route element={<RoleRoute allowedRoles={["ADMIN"]} />}>
+              <Route path="/reports" element={<ReportsPage />} />
             </Route>
           </Route>
         </Route>
