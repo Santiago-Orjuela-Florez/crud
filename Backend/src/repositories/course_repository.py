@@ -1,8 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.models.CourseModel import CourseModel
-from src.repositories.base_repository import BaseRepository
+from Backend.src.models.CourseModel import CourseModel
+from Backend.src.repositories.base_repository import BaseRepository
 
 
 class CourseRepository(BaseRepository[CourseModel]):

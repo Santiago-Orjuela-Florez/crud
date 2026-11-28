@@ -1,8 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.models.ModalityModel import ModalityModel
-from src.repositories.base_repository import BaseRepository
+from Backend.src.models.ModalityModel import ModalityModel
+from Backend.src.repositories.base_repository import BaseRepository
 
 
 class ModalityRepository(BaseRepository[ModalityModel]):

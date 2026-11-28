@@ -1,5 +1,5 @@
 from sqlalchemy import text
-from src.config.database.session import engine
+from Backend.src.config.database.session import engine
 
 def check_db_connection() -> None:
     with engine.connect() as conn:
