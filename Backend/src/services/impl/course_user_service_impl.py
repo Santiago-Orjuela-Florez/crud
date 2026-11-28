@@ -1,20 +1,20 @@
-from src.models.CourseUserModel import CourseUserModel
-from src.repositories.course_repository import CourseRepository
-from src.repositories.course_user_repository import CourseUserRepository
-from src.repositories.inscription_status_repository import InscriptionStatusRepository
-from src.repositories.user_repository import UserRepository
-from src.schemas.course_user_schema import (
+from Backend.src.models.CourseUserModel import CourseUserModel
+from Backend.src.repositories.course_repository import CourseRepository
+from Backend.src.repositories.course_user_repository import CourseUserRepository
+from Backend.src.repositories.inscription_status_repository import InscriptionStatusRepository
+from Backend.src.repositories.user_repository import UserRepository
+from Backend.src.schemas.course_user_schema import (
     CourseUserCreate,
     CourseUserDetailResponse,
     CourseUserResponse,
     CourseUserUpdate,
 )
-from src.services.exceptions import (
+from Backend.src.services.exceptions import (
     BusinessRuleException,
     ConflictException,
     NotFoundException,
 )
-from src.services.interfaces.course_user_service import CourseUserService
+from Backend.src.services.interfaces.course_user_service import CourseUserService
 
 
 class CourseUserServiceImpl(CourseUserService):

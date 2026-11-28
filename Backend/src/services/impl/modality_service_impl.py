@@ -1,12 +1,12 @@
-from src.models.ModalityModel import ModalityModel
-from src.repositories.modality_repository import ModalityRepository
-from src.schemas.modality_schema import (
+from Backend.src.models.ModalityModel import ModalityModel
+from Backend.src.repositories.modality_repository import ModalityRepository
+from Backend.src.schemas.modality_schema import (
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,
 )
-from src.services.exceptions import ConflictException, NotFoundException
-from src.services.interfaces.modality_service import ModalityService
+from Backend.src.services.exceptions import ConflictException, NotFoundException
+from Backend.src.services.interfaces.modality_service import ModalityService
 
 
 class ModalityServiceImpl(ModalityService):

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.schemas.role_schema import RoleCreate, RoleResponse, RoleUpdate
+from Backend.src.schemas.role_schema import RoleCreate, RoleResponse, RoleUpdate
 
 
 class RoleService(ABC):

@@ -1,14 +1,14 @@
-from src.models.CourseModel import CourseModel
-from src.repositories.course_repository import CourseRepository
-from src.repositories.modality_repository import ModalityRepository
-from src.schemas.course_schema import (
+from Backend.src.models.CourseModel import CourseModel
+from Backend.src.repositories.course_repository import CourseRepository
+from Backend.src.repositories.modality_repository import ModalityRepository
+from Backend.src.schemas.course_schema import (
     CourseCreate,
     CourseDetailResponse,
     CourseResponse,
     CourseUpdate,
 )
-from src.services.exceptions import NotFoundException
-from src.services.interfaces.course_service import CourseService
+from Backend.src.services.exceptions import NotFoundException
+from Backend.src.services.interfaces.course_service import CourseService
 
 
 class CourseServiceImpl(CourseService):

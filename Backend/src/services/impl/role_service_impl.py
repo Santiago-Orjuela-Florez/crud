@@ -1,8 +1,8 @@
-from src.models.RoleModel import RoleModel
-from src.repositories.role_repository import RoleRepository
-from src.schemas.role_schema import RoleCreate, RoleResponse, RoleUpdate
-from src.services.exceptions import ConflictException, NotFoundException
-from src.services.interfaces.role_service import RoleService
+from Backend.src.models.RoleModel import RoleModel
+from Backend.src.repositories.role_repository import RoleRepository
+from Backend.src.schemas.role_schema import RoleCreate, RoleResponse, RoleUpdate
+from Backend.src.services.exceptions import ConflictException, NotFoundException
+from Backend.src.services.interfaces.role_service import RoleService
 
 
 class RoleServiceImpl(RoleService):

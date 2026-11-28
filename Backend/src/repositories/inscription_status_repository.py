@@ -1,8 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.models.InscriptionStatusModel import InscriptionStatusModel
-from src.repositories.base_repository import BaseRepository
+from Backend.src.models.InscriptionStatusModel import InscriptionStatusModel
+from Backend.src.repositories.base_repository import BaseRepository
 
 
 class InscriptionStatusRepository(BaseRepository[InscriptionStatusModel]):

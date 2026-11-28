@@ -1,8 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.models.RoleModel import RoleModel
-from src.repositories.base_repository import BaseRepository
+from Backend.src.models.RoleModel import RoleModel
+from Backend.src.repositories.base_repository import BaseRepository
 
 
 class RoleRepository(BaseRepository[RoleModel]):

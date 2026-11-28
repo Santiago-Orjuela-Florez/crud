@@ -1,12 +1,12 @@
-from src.models.InscriptionStatusModel import InscriptionStatusModel
-from src.repositories.inscription_status_repository import InscriptionStatusRepository
-from src.schemas.inscription_status_schema import (
+from Backend.src.models.InscriptionStatusModel import InscriptionStatusModel
+from Backend.src.repositories.inscription_status_repository import InscriptionStatusRepository
+from Backend.src.schemas.inscription_status_schema import (
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,
 )
-from src.services.exceptions import ConflictException, NotFoundException
-from src.services.interfaces.inscription_status_service import InscriptionStatusService
+from Backend.src.services.exceptions import ConflictException, NotFoundException
+from Backend.src.services.interfaces.inscription_status_service import InscriptionStatusService
 
 
 class InscriptionStatusServiceImpl(InscriptionStatusService):

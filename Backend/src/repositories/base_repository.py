@@ -3,7 +3,7 @@ from typing import Any, Generic, TypeVar
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.models.ModelBase import ModelBase
+from Backend.src.models.ModelBase import ModelBase
 
 ModelType = TypeVar("ModelType", bound=ModelBase)
 

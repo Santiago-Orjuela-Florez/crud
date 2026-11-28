@@ -1,14 +1,14 @@
-from src.models.UserModel import UserModel
-from src.repositories.role_repository import RoleRepository
-from src.repositories.user_repository import UserRepository
-from src.schemas.user_schema import (
+from Backend.src.models.UserModel import UserModel
+from Backend.src.repositories.role_repository import RoleRepository
+from Backend.src.repositories.user_repository import UserRepository
+from Backend.src.schemas.user_schema import (
     UserCreate,
     UserDetailResponse,
     UserResponse,
     UserUpdate,
 )
-from src.services.exceptions import ConflictException, NotFoundException
-from src.services.interfaces.user_service import UserService
+from Backend.src.services.exceptions import ConflictException, NotFoundException
+from Backend.src.services.interfaces.user_service import UserService
 
 
 class UserServiceImpl(UserService):

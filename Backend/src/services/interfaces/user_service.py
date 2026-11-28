@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.schemas.user_schema import (
+from Backend.src.schemas.user_schema import (
     UserCreate,
     UserDetailResponse,
     UserResponse,

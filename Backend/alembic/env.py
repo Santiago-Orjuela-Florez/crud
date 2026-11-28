@@ -6,9 +6,9 @@ from sqlalchemy import pool
 from alembic import context
 
 # 1. Importaciones del proyecto (ajusta las rutas si tu carpeta no se llama "app")
-from src.config.database.config import settings
-from src.models.ModelBase import ModelBase
-import src.models  # noqa: F401 - Registra todos los modelos en Base.metadata
+from Backend.src.config.database.config import settings
+from Backend.src.models.ModelBase import ModelBase
+import Backend.src.models  # noqa: F401 - Registra todos los modelos en Base.metadata
 
 config = context.config
 

@@ -1,10 +1,10 @@
-from src.services.exceptions import (
+from Backend.src.services.exceptions import (
     BusinessRuleException,
     ConflictException,
     NotFoundException,
     ServiceError,
 )
-from src.services.impl import (
+from Backend.src.services.impl import (
     CourseServiceImpl,
     CourseUserServiceImpl,
     InscriptionStatusServiceImpl,
@@ -12,7 +12,7 @@ from src.services.impl import (
     RoleServiceImpl,
     UserServiceImpl,
 )
-from src.services.interfaces import (
+from Backend.src.services.interfaces import (
     CourseService,
     CourseUserService,
     InscriptionStatusService,

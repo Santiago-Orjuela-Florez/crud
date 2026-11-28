@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.schemas.course_schema import (
+from Backend.src.schemas.course_schema import (
     CourseCreate,
     CourseDetailResponse,
     CourseResponse,

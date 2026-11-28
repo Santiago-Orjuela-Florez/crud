@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.schemas.inscription_status_schema import (
+from Backend.src.schemas.inscription_status_schema import (
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,

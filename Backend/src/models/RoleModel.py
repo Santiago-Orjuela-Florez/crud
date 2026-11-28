@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING
 from sqlalchemy import DateTime, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.models.ModelBase import ModelBase
+from Backend.src.models.ModelBase import ModelBase
 
 if TYPE_CHECKING:
-    from src.models.UserModel import UserModel
+    from Backend.src.models.UserModel import UserModel
 
 
 class RoleModel(ModelBase):

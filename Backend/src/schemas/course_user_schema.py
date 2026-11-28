@@ -2,9 +2,9 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.schemas.course_schema import CourseResponse
-from src.schemas.inscription_status_schema import InscriptionStatusResponse
-from src.schemas.user_schema import UserResponse
+from Backend.src.schemas.course_schema import CourseResponse
+from Backend.src.schemas.inscription_status_schema import InscriptionStatusResponse
+from Backend.src.schemas.user_schema import UserResponse
 
 
 class CourseUserBase(BaseModel):

@@ -1,36 +1,36 @@
-from src.schemas.course_schema import (
+from Backend.src.schemas.course_schema import (
     CourseBase,
     CourseCreate,
     CourseDetailResponse,
     CourseResponse,
     CourseUpdate,
 )
-from src.schemas.course_user_schema import (
+from Backend.src.schemas.course_user_schema import (
     CourseUserBase,
     CourseUserCreate,
     CourseUserDetailResponse,
     CourseUserResponse,
     CourseUserUpdate,
 )
-from src.schemas.inscription_status_schema import (
+from Backend.src.schemas.inscription_status_schema import (
     InscriptionStatusBase,
     InscriptionStatusCreate,
     InscriptionStatusResponse,
     InscriptionStatusUpdate,
 )
-from src.schemas.modality_schema import (
+from Backend.src.schemas.modality_schema import (
     ModalityBase,
     ModalityCreate,
     ModalityResponse,
     ModalityUpdate,
 )
-from src.schemas.role_schema import (
+from Backend.src.schemas.role_schema import (
     RoleBase,
     RoleCreate,
     RoleResponse,
     RoleUpdate,
 )
-from src.schemas.user_schema import (
+from Backend.src.schemas.user_schema import (
     UserBase,
     UserCreate,
     UserDetailResponse,
