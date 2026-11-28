@@ -38,6 +38,19 @@ services:
       - crud
     restart: unless-stopped
 
+  crud_frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: frontend_crud
+    ports:
+      - "3000:80"
+    depends_on:
+      - crud_backend
+    networks:
+      - crud
+    restart: unless-stopped
+
 volumes:
   mysql_data_crud:
 
