@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from Backend.src.schemas.role_schema import RoleResponse
+from Backend.src.dto.role_schema import RoleResponse
 
 
 class UserBase(BaseModel):
@@ -14,8 +14,7 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    pass
-
+    password: str =  Field(..., min_length=8, max_length=255)
 
 class UserUpdate(BaseModel):
     first_name: str | None = Field(default=None, min_length=1, max_length=255)

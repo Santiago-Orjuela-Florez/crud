@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from Backend.src.schemas.modality_schema import ModalityResponse
+from Backend.src.dto.modality_schema import ModalityResponse
 
 
 class CourseBase(BaseModel):
