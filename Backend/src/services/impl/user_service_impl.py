@@ -1,7 +1,7 @@
 from Backend.src.models.UserModel import UserModel
 from Backend.src.repositories.role_repository import RoleRepository
 from Backend.src.repositories.user_repository import UserRepository
-from Backend.src.schemas.user_schema import (
+from Backend.src.dto.user_dto.user_schema import (
     UserCreate,
     UserDetailResponse,
     UserResponse,
@@ -9,6 +9,7 @@ from Backend.src.schemas.user_schema import (
 )
 from Backend.src.services.exceptions import ConflictException, NotFoundException
 from Backend.src.services.interfaces.user_service import UserService
+from Backend.src.config.security import  password_hash
 
 
 class UserServiceImpl(UserService):
@@ -52,7 +53,13 @@ class UserServiceImpl(UserService):
         if not self.role_repository.get_by_id(data.role_id):
             raise NotFoundException(f"Role with id {data.role_id} not found")
 
-        user = self.user_repository.create(UserModel(**data.model_dump()))
+
+        user_data = data.model_dump(exclude={"password"})
+        user_model = UserModel(
+            **user_data,
+            password_hash=password_hash(data.password),
+        )
+        user = self.user_repository.create(user_model)
         return UserDetailResponse.model_validate(user)
 
     def update(self, user_id: int, data: UserUpdate) -> UserDetailResponse:
