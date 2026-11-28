@@ -1,0 +1,39 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING
+
+from sqlalchemy import DateTime, ForeignKey, Integer, String, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from src.models.ModelBase import ModelBase
+
+if TYPE_CHECKING:
+    from src.models.CourseUserModel import CourseUserModel
+    from src.models.ModalityModel import ModalityModel
+
+
+class CourseModel(ModelBase):
+    __tablename__ = "courses"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    modality_id: Mapped[int] = mapped_column(
+        ForeignKey("modalities.id"), nullable=False
+    )
+    duration: Mapped[int] = mapped_column(Integer, nullable=False)
+    quota: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.current_timestamp(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        server_default=func.current_timestamp(),
+        onupdate=func.current_timestamp(),
+        nullable=False,
+    )
+
+    modality: Mapped["ModalityModel"] = relationship(back_populates="courses")
+    user_courses: Mapped[list["CourseUserModel"]] = relationship(
+        back_populates="course"
+    )
